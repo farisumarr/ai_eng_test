@@ -1,0 +1,64 @@
+{% extends "struk/base.html" %}
+
+{% block content %}
+<h3>Tanya AI</h3>
+
+<form method="post" class="card card-body mb-3">
+    {% csrf_token %}
+    <input type="text" name="prompt" value="{{ prompt }}" placeholder="ask something" required
+        class="form-control mb-2">
+    <button type="submit" class="btn btn-primary">Enter</button>
+</form>
+
+{% if answer %}
+<div class="card card-body mb-3">
+    <b>Jawaban:</b>
+    <div>{{ answer|linebreaksbr }}</div>
+</div>
+{% endif %}
+
+
+<!-- debug tool -->
+<!-- <p>{{ tool_used }}</p> -->
+
+{% if tool_used %}
+<h6>Tool</h6>
+{% for t in tool_used %}
+<div class="card card-body mb-2 small">
+<b>{{ t.nama }}</b>
+<div>args: {{ t.args }}</div>
+<!-- <div>hasil: {{ t.hasil }}</div> -->
+<!-- </div> -->
+<!-- {% endfor %} -->
+<!-- {% endif %} -->
+
+
+<!-- history chat -->
+<h5 class="mt-4">History Chat ({{ history|length }})</h5>
+<table class="table table-striped table-sm bg-white">
+    <thead>
+        <tr>
+            <th>Waktu</th>
+            <th>Pertanyaan</th>
+            <th>Jawaban</th>
+            <th>Tool</th>
+            <!-- <th>Delete</th> -->
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in history %}
+        <tr>
+            <!-- https://docs.djangoproject.com/en/6.0/ref/templates/builtins/#date -->
+            <td class="text-nowrap">{{ h.dibuat|date:"d M Y H:i" }}</td>
+            <td>{{ h.prompt }}</td>
+            <td>{{ h.answer|linebreaksbr }}</td>
+            <td>{{ h.tool }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-muted">Belum ada chat</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

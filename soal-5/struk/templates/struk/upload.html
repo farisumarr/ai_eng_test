@@ -1,0 +1,49 @@
+{% extends "struk/base.html" %}
+
+{% block content %}
+<h3>Upload Struk</h3>
+
+<form method="post" enctype="multipart/form-data" class="card card-body mb-3">
+    {% csrf_token %}
+    <input type="file" name="image" accept="image/*" multiple required class="form-control mb-2">
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+<!-- <p> {{ message }}</p> -->
+{% for p in message %}
+<div class="alert alert-info py-2">{{ p }}</div>
+{% endfor %}
+
+<h5>List Struk ({{ struk_list|length }})</h5>
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Tanggal</th>
+        <th>Toko</th>
+        <th>Makanan</th>
+        <th>Total</th>
+        <th>Gambar</th>
+    </tr>
+    {% for s in struk_list %}
+    <tr>
+        <td>{{ s.tanggal }}</td>
+        <td>{{ s.nama_toko }}</td>
+        <td>
+            {% for item in s.items.all %}
+            {{ item.jumlah }}x {{ item.nama }}<br>
+            {% endfor %}
+        </td>
+        <td>Rp {{ s.total }}</td>
+        <td><a href="{{ s.image.url }}" target="_blank">lihat</a></td>
+        <!-- <td><img src="{{ s.image.url }}" width="80"></td> -->
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">Belum ada struk</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+
+
+<!-- References -->
+<!-- Upload file multipart form https://docs.djangoproject.com/en/6.0/topics/http/file-uploads/ -->

@@ -1,0 +1,13 @@
+.env
+.venv/
+
+*.csv
+
+# Cache Python & notebook
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Soal 5
+db.sqlite3
+soal-5/media/
