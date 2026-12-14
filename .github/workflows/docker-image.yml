@@ -1,0 +1,49 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+    # CI
+    - uses: actions/checkout@v4
+
+    - name: Build the Docker image
+      run: docker build ./soal-5 --file ./soal-5/Dockerfile --tag foodstruk
+
+    - name: Run the Docker image
+      run: |
+        docker run -d -p 8000:8000 foodstruk
+        sleep 10
+        curl --fail http://localhost:8000/
+
+    # CD
+    - name: Login to GitHub Container Registry
+      if: github.event_name == 'push'
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+    - name: Push the Docker image
+      if: github.event_name == 'push'
+      run: |
+        docker tag foodstruk ghcr.io/${{ github.repository_owner }}/foodstruk:latest
+        docker push ghcr.io/${{ github.repository_owner }}/foodstruk:latest
+
+
+# Notes
+# CI: Build & run docker, cek curl ke 8000
+# CD: kalo CI lolos, image dipush ke GitHub Container Registry (ghcr.io)
+
+# References
+# GitHub Actions  https://www.youtube.com/watch?v=R8_veQiYBjI

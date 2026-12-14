@@ -1,0 +1,17 @@
+.env
+db.sqlite3
+media/
+struk_dummy/
+struk_dummy.py
+__pycache__/
+*.pyc
+
+
+# Notes
+# file yg ga ikut masuk ke image
+# .env         -> API key jangan masuk image! dikasih pas docker run aja (--env-file)
+# db.sqlite3, media/ -> db sama gambar upload dibikin baru di dalam container
+# struk_dummy  -> struk contoh cuma buat di-upload manual, ga perlu di image
+
+# References
+# .dockerignore https://docs.docker.com/build/concepts/context/#dockerignore-files
